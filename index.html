@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Sharon Hadden Milone — Content Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f3ee;
+    --parchment: #ede8e0;
+    --parchment-mid: #e4ddd4;
+    --terracotta: #b06b50;
+    --terracotta-light: #c98a72;
+    --terracotta-pale: #f0e0d8;
+    --sage: #7a9282;
+    --sage-light: #a8bfb3;
+    --ink: #2a2420;
+    --ink-mid: #5c4f48;
+    --ink-soft: #9a8c84;
+    --warm-white: #faf8f5;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--cream); color: var(--ink); font-family: 'DM Sans', sans-serif; font-weight: 300; line-height: 1.7; overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 3rem; background: rgba(247,243,238,0.92); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(176,107,80,0.1); gap: 1rem; }
+  .nav-name { font-family: 'Cormorant Garamond', serif; font-size: 1rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+  .nav-links { display: flex; gap: 1.8rem; list-style: none; }
+  .nav-links a { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-mid); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* HERO */
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1.1fr 0.9fr; padding-top: 72px; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 4rem 5rem 5rem; }
+  .hero-eyebrow { font-size: 0.7rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.6rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.2s; }
+  .hero-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.2rem, 5.2vw, 5.8rem); font-weight: 300; line-height: 1.04; color: var(--ink); opacity: 0; animation: fadeUp 0.8s ease forwards 0.4s; }
+  .hero-name em { font-style: italic; color: var(--terracotta); }
+  .hero-tagline { margin-top: 2rem; font-size: 1.05rem; font-weight: 300; color: var(--ink-mid); max-width: 440px; line-height: 1.8; opacity: 0; animation: fadeUp 0.8s ease forwards 0.6s; }
+  .hero-actions { margin-top: 2.8rem; display: flex; gap: 1rem; opacity: 0; animation: fadeUp 0.8s ease forwards 0.8s; }
+  .btn-primary { display: inline-block; padding: 0.9rem 2.4rem; background: var(--terracotta); color: var(--warm-white); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transition: background 0.25s ease; }
+  .btn-primary:hover { background: var(--ink); }
+  .btn-outline { display: inline-block; padding: 0.9rem 2.4rem; border: 1.5px solid var(--ink-soft); color: var(--ink-mid); text-decoration: none; font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; transition: all 0.25s ease; }
+  .btn-outline:hover { border-color: var(--terracotta); color: var(--terracotta); }
+  .hero-right { position: relative; background: var(--parchment); overflow: hidden; }
+  .hero-orbit { position: absolute; top: 50%; left: 50%; }
+  .orbit-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(176,107,80,0.15); transform: translate(-50%, -50%); }
+  .orbit-1 { width: 460px; height: 460px; animation: slowSpin 35s linear infinite; }
+  .orbit-2 { width: 310px; height: 310px; animation: slowSpin 22s linear infinite reverse; border-color: rgba(122,146,130,0.2); }
+  .orbit-3 { width: 180px; height: 180px; animation: slowSpin 15s linear infinite; border-color: rgba(176,107,80,0.1); }
+  .hero-stat-grid { position: absolute; bottom: 2.5rem; left: 2.5rem; right: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(176,107,80,0.12); opacity: 0; animation: fadeUp 0.8s ease forwards 1.1s; }
+  .hero-stat { background: var(--parchment); padding: 1.4rem 1.2rem; }
+  .hero-stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.4rem; font-weight: 300; color: var(--terracotta); display: block; line-height: 1; }
+  .hero-stat-label { font-size: 0.65rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-soft); margin-top: 0.4rem; }
+
+  /* SHARED */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow { font-size: 0.68rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.8rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 300; line-height: 1.2; color: var(--ink); margin-bottom: 3rem; }
+
+  /* ABOUT */
+  .about { background: var(--warm-white); display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: start; }
+  .about-intro { font-size: 1.02rem; color: var(--ink-mid); line-height: 1.9; }
+  .about-intro p + p { margin-top: 1.2rem; }
+  .pillar-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .pillar { padding: 1.3rem 1.4rem; background: var(--cream); border-top: 2px solid var(--terracotta-pale); transition: border-color 0.2s; }
+  .pillar:hover { border-color: var(--terracotta); }
+  .pillar-title { font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .pillar-text { font-size: 0.86rem; color: var(--ink-mid); line-height: 1.7; }
+
+  /* PROJECTS */
+  .projects { background: var(--cream); }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .project-card { background: var(--warm-white); padding: 2.4rem; position: relative; overflow: hidden; transition: transform 0.3s ease, box-shadow 0.3s ease; }
+  .project-card::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--terracotta); transform: scaleY(0); transform-origin: bottom; transition: transform 0.35s ease; }
+  .project-card:hover { transform: translateY(-3px); box-shadow: 0 14px 44px rgba(42,36,32,0.07); }
+  .project-card:hover::after { transform: scaleY(1); }
+  .project-cat { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); margin-bottom: 1.2rem; }
+  .project-cat-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sage-light); flex-shrink: 0; }
+  .project-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; font-weight: 400; line-height: 1.15; color: var(--ink); margin-bottom: 0.5rem; }
+  .project-role { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1.1rem; }
+  .project-desc { font-size: 0.9rem; color: var(--ink-mid); line-height: 1.78; }
+  .project-result { margin-top: 1.2rem; padding-top: 1.1rem; border-top: 1px solid var(--parchment); font-size: 0.85rem; color: var(--sage); }
+  .project-result strong { color: var(--terracotta); font-weight: 500; }
+
+  /* IMPACT WRITING */
+  .impact { background: var(--parchment); }
+  .impact .section-title { margin-bottom: 1rem; }
+  .impact-intro { font-size: 1rem; color: var(--ink-mid); max-width: 680px; line-height: 1.85; margin-bottom: 3.5rem; }
+
+  /* Featured case study */
+  .case-study-feature { background: var(--ink); padding: 3.5rem; margin-bottom: 3rem; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 4rem; align-items: start; }
+  .cs-eyebrow { font-size: 0.65rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 1rem; }
+  .cs-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 1rem; }
+  .cs-title em { font-style: italic; color: var(--terracotta-light); }
+  .cs-body { font-size: 0.92rem; color: rgba(237,232,224,0.75); line-height: 1.88; }
+  .cs-body p + p { margin-top: 1rem; }
+  .cs-link { display: inline-flex; align-items: center; gap: 0.5rem; margin-top: 1.6rem; font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--terracotta-light); text-decoration: none; border-bottom: 1px solid rgba(201,138,114,0.4); padding-bottom: 0.2rem; transition: color 0.2s, border-color 0.2s; }
+  .cs-link:hover { color: var(--cream); border-color: var(--cream); }
+  .cs-right { display: flex; flex-direction: column; gap: 1.2rem; }
+  .cs-award { background: rgba(176,107,80,0.15); border: 1px solid rgba(176,107,80,0.3); padding: 2rem 1.8rem; }
+  .cs-award-label { font-size: 0.63rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 0.8rem; }
+  .cs-award-text { font-size: 1.5rem; color: var(--cream); line-height: 1.3; font-family: 'Cormorant Garamond', serif; font-style: italic; font-weight: 400; }
+  .cs-meta { font-size: 0.78rem; color: rgba(237,232,224,0.5); margin-top: 0.4rem; }
+
+  /* Writing sub-sections */
+  .impact-subsections { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .impact-sub { background: var(--warm-white); padding: 2.4rem; }
+  .impact-sub-label { font-size: 0.64rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.5rem; }
+  .impact-sub-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 400; color: var(--ink); margin-bottom: 0.6rem; }
+  .impact-sub-context { font-size: 0.8rem; color: var(--ink-soft); font-style: italic; line-height: 1.65; margin-bottom: 1.6rem; border-left: 2px solid var(--terracotta-pale); padding-left: 0.9rem; }
+  .impact-sub-body { font-size: 0.88rem; color: var(--ink-mid); line-height: 1.85; }
+  .impact-sub-body p + p { margin-top: 0.9rem; }
+  .impact-sub-body strong { color: var(--ink); font-weight: 500; }
+  .subject-line { background: var(--parchment); padding: 0.55rem 0.9rem; font-size: 0.8rem; margin-bottom: 1.2rem; border-left: 3px solid var(--terracotta); }
+  .social-posts { display: flex; flex-direction: column; gap: 0.9rem; }
+  .social-post { background: var(--cream); padding: 1rem 1.2rem; }
+  .social-platform { font-size: 0.61rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.4rem; }
+  .social-post p { font-size: 0.86rem; color: var(--ink-mid); line-height: 1.7; }
+  .owc-posts { display: flex; flex-direction: column; gap: 0.9rem; }
+
+  /* BUSINESS WRITING */
+  .business { background: var(--warm-white); }
+  .business .section-title { margin-bottom: 1rem; }
+  .business-intro { font-size: 1rem; color: var(--ink-mid); max-width: 620px; line-height: 1.85; margin-bottom: 3rem; }
+  .article-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  .article-card { background: var(--cream); padding: 2rem 2.2rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.6rem; border-top: 2px solid var(--parchment-mid); transition: border-color 0.2s, transform 0.25s; }
+  .article-card:hover { border-color: var(--terracotta); transform: translateY(-2px); }
+  .article-pub { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage); }
+  .article-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 400; color: var(--ink); line-height: 1.3; }
+  .article-read { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta); margin-top: auto; padding-top: 0.8rem; }
+
+  /* MULTIMEDIA */
+  .multimedia { background: var(--ink); }
+  .multimedia .section-eyebrow { color: var(--terracotta-light); }
+  .multimedia .section-title { color: var(--cream); margin-bottom: 1rem; }
+  .multimedia-intro { font-size: 1rem; color: rgba(237,232,224,0.7); max-width: 620px; line-height: 1.85; margin-bottom: 3rem; }
+  .media-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .media-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(237,232,224,0.1); padding: 2.2rem; text-decoration: none; display: flex; flex-direction: column; gap: 0.7rem; transition: background 0.25s, border-color 0.25s; }
+  .media-card:hover { background: rgba(176,107,80,0.12); border-color: rgba(176,107,80,0.4); }
+  .media-type { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-light); }
+  .media-title { font-family: 'Cormorant Garamond', serif; font-size: 1.25rem; font-weight: 300; color: var(--cream); line-height: 1.3; }
+  .media-desc { font-size: 0.84rem; color: rgba(237,232,224,0.6); line-height: 1.72; }
+  .media-link { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terracotta-light); margin-top: auto; padding-top: 0.8rem; }
+
+  /* SKILLS */
+  .skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3rem; }
+  .skill-group-title { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--terracotta-pale); }
+  .skill-list { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .skill-list li { font-size: 0.87rem; color: var(--ink-mid); padding-left: 1rem; position: relative; }
+  .skill-list li::before { content: '–'; position: absolute; left: 0; color: var(--sage); }
+
+  /* CTA */
+  .cta { background: var(--parchment); text-align: center; padding: 7rem 5rem; }
+  .cta .section-title { font-size: clamp(2.4rem, 4vw, 3.8rem); max-width: 640px; margin: 0 auto 1.5rem; }
+  .cta-sub { color: var(--ink-mid); max-width: 500px; margin: 0 auto 2.8rem; font-size: 1rem; line-height: 1.8; }
+  .cta-divider { width: 40px; height: 1px; background: var(--terracotta); margin: 0 auto 2rem; }
+
+  /* FOOTER */
+  footer { background: var(--ink); padding: 2rem 5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer span { font-size: 0.72rem; color: rgba(237,232,224,0.35); letter-spacing: 0.08em; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes slowSpin { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.72s ease, transform 0.72s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; } .nav-links { gap: 0.8rem; }
+    .nav-links a { font-size: 0.62rem; letter-spacing: 0.08em; }
+    .hero { grid-template-columns: 1fr; } .hero-right { display: none; }
+    .hero-left { padding: 6rem 2rem 4rem; }
+    section { padding: 4rem 2rem; }
+    .about { grid-template-columns: 1fr; gap: 2.5rem; }
+    .pillar-grid { grid-template-columns: 1fr; }
+    .projects-grid, .impact-subsections, .article-grid, .media-grid { grid-template-columns: 1fr; }
+    .case-study-feature { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Sharon Hadden Milone</span>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#impact">Impact Writing</a></li>
+    <li><a href="#business">Business Writing</a></li>
+    <li><a href="#multimedia">Multimedia</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Content Portfolio · CEFA Early Learning</p>
+    <h1 class="hero-name">
+      Content<br><span style="white-space:nowrap">that fuels</span><br><em>community</em>
+    </h1>
+    <p class="hero-tagline">
+      I've spent 10+ years helping mission-driven organisations find their voice, build their audience and turn content into connection. For CEFA, I'd bring that same intention to every family, educator and community you serve.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">See My Work</a>
+      <a href="#impact" class="btn-outline">Read Writing Samples</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-orbit">
+      <div class="orbit-ring orbit-1"></div>
+      <div class="orbit-ring orbit-2"></div>
+      <div class="orbit-ring orbit-3"></div>
+    </div>
+    <div class="hero-stat-grid">
+      <div class="hero-stat">
+        <span class="hero-stat-num">10+</span>
+        <p class="hero-stat-label">Years in Content</p>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">240K</span>
+        <p class="hero-stat-label">Audience Reached</p>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">5</span>
+        <p class="hero-stat-label">Mission-Driven Clients</p>
+      </div>
+      <div class="hero-stat">
+        <span class="hero-stat-num">$2K+</span>
+        <p class="hero-stat-label">Donor Revenue Generated (FFY)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about reveal" id="about">
+  <div>
+    <p class="section-eyebrow">About</p>
+    <h2 class="section-title">Strategy, soul and systems that scale</h2>
+    <div class="about-intro">
+      <p>My career experience includes working with children's centres, education nonprofits and youth organisations to build digital communications programs from scratch.</p>
+      <p>While my more recent work orbits around enterprise AI, B2B SaaS and editorial leadership at a 240K-subscriber media brand, the throughline of my non-linear career path has always been the same: content that earns trust.</p>
+      <p>CEFA's mission of giving children the best possible start resonates with me deeply, both personally and professionally. I'd love to bring what I know about content strategy, community building and warm, clear writing to your team.</p>
+    </div>
+  </div>
+  <div class="pillar-grid">
+    <div class="pillar">
+      <p class="pillar-title">Content Strategy</p>
+      <p class="pillar-text">Editorial calendars, channel strategy, messaging frameworks and content audits that align teams and drive outcomes.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-title">Social Media & Campaigns</p>
+      <p class="pillar-text">Platform setup, campaign ideation and ongoing content programs for organisations at every stage, from zero following to active community.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-title">Staff Training & Enablement</p>
+      <p class="pillar-text">Hands-on social media training workshops, content playbooks and team role frameworks that make organisations self-sufficient.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-title">Writing & Editorial</p>
+      <p class="pillar-text">Email sequences, newsletters, blog content, social copy, event communications and donor-facing messaging written with warmth and intention.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-title">Advocacy & PR Campaigns</p>
+      <p class="pillar-text">Multi-week social campaigns, earned media strategy and community mobilisation content for civic, nonprofit and policy causes.</p>
+    </div>
+    <div class="pillar">
+      <p class="pillar-title">Multimedia & Interviews</p>
+      <p class="pillar-text">Longform interview direction, video series production oversight and editorial programming across audio and video formats.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects reveal" id="projects">
+  <p class="section-eyebrow">Featured Projects</p>
+  <h2 class="section-title">Work across education, youth services & community advocacy</h2>
+  <div class="projects-grid">
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-cat"><span class="project-cat-dot"></span>Children's Education</div>
+      <h3 class="project-name">Park Place Children's Center</h3>
+      <p class="project-role">Social Media Consultant & Trainer</p>
+      <p class="project-desc">Developed a full social media campaign and training program for a children's centre focused on franchise growth and enrolment. Established the organisation's social presence, then trained a team of four staff members to manage and grow it independently. Work included creating a weekly content series aimed at dispelling myths about toddler behaviour to drive enrolment for the 2-year-old program.</p>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-cat"><span class="project-cat-dot"></span>Research & Advocacy Nonprofit</div>
+      <h3 class="project-name">New Inclusive Economy</h3>
+      <p class="project-role">Content Strategist & Campaign Writer</p>
+      <p class="project-desc">Built a complete content system for a province-wide B.C. event series connecting employers around inclusive hiring practices. Deliverables spanned the full communications ecosystem: email sequences for attendees, partner and co-host social media templates, Eventbrite event page copy and newsletter snippets, all designed to be customised across 8 regional events.</p>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-cat"><span class="project-cat-dot"></span>Youth Services · Mentorship</div>
+      <h3 class="project-name">Friends for Youth</h3>
+      <p class="project-role">Content & Social Media Strategist</p>
+      <p class="project-desc">As a board member, I partnered closely with Friends for Youth, a 40+ year mentorship organisation struggling with individual donor revenue, to build a new content and social media strategy. Redesigned the website to reflect the organisation's personality and professionalism, activated staff and board members as social participants and introduced multiple new revenue pathways including online merchandise sales.</p>
+      <p class="project-result"><strong>Results:</strong> <strong>$2,000+</strong> in new individual donations within 3 months · New merchandise revenue stream launched</p>
+    </div>
+
+    <div class="project-card reveal reveal-delay-2">
+      <div class="project-cat"><span class="project-cat-dot"></span>Education Nonprofit</div>
+      <h3 class="project-name">Urban Ed, Inc</h3>
+      <p class="project-role">PR & Social Media Consultant</p>
+      <p class="project-desc">Led a 6-month philanthropy and public relations campaign for an education nonprofit providing technology-driven learning to youth and adults. Developed a full donor acquisition and stewardship program with tiered sponsorship levels, a thank you packet strategy and an event programming calendar. Also led website content refresh, media kit development and delivered two full-day social media training sessions for staff.</p>
+    </div>
+
+    <div class="project-card reveal reveal-delay-1">
+      <div class="project-cat"><span class="project-cat-dot"></span>Advocacy & Civic</div>
+      <h3 class="project-name">Silicon Valley at Home</h3>
+      <p class="project-role">Content Strategist & Campaign Writer</p>
+      <p class="project-desc">Developed content strategy and wrote campaign copy for a Silicon Valley affordable housing nonprofit. Produced a 90-day social media plan for Affordable Housing Week, including live event coverage and post-event engagement, as well as a multi-week advocacy campaign (#SayYesNBS) supporting a City Council vote on 9,850 new housing units in Mountain View.</p>
+    </div>
+
+  </div>
+</section>
+
+<!-- IMPACT WRITING -->
+<section class="impact reveal" id="impact">
+  <p class="section-eyebrow">Impact Writing</p>
+  <h2 class="section-title">Writing that moved the needle</h2>
+  <p class="impact-intro">From award-winning AI case studies to advocacy campaigns and community communications, this work spans technical storytelling, nonprofit voice and civic copy.</p>
+
+  <!-- Featured: Vulcan / Sama case study -->
+  <div class="case-study-feature">
+    <div>
+      <p class="cs-eyebrow">Featured Case Study · Samasource (Sama)</p>
+      <h3 class="cs-title">How Vulcan Is Using <em>AI for Wildlife Conservation</em></h3>
+      <div class="cs-body">
+        <p>Written for Samasource's content program, this case study tells the story of Vulcan's use of AI-powered image recognition to support wildlife conservation efforts across Africa. The piece translates complex machine learning applications for a general business audience, connecting technical capability to real-world humanitarian and environmental impact.</p>
+        <p>The work required deep collaboration with technical stakeholders to get the science right without losing the story. The result was content that earned broad distribution and contributed to Samasource's recognition in the 2020 Artificial Intelligence Breakthrough Awards.</p>
+      </div>
+      <a href="https://www.sama.com/blog/how-vulcan-is-using-ai-for-wildlife-conservation" target="_blank" class="cs-link">Read the case study →</a>
+    </div>
+    <div class="cs-right">
+      <div class="cs-award">
+        <p class="cs-award-label">Award Winner</p>
+        <p class="cs-award-text">"2020 AI Breakthrough Award"</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sub-sections: email + social side by side -->
+  <div class="impact-subsections">
+
+    <!-- NIE RSVP Email -->
+    <div class="impact-sub">
+      <p class="impact-sub-label">New Inclusive Economy · Email Series</p>
+      <h4 class="impact-sub-title">Event RSVP Confirmation</h4>
+      <p class="impact-sub-context">Part of a fully templatised email system built for a province-wide B.C. event series across 8 communities. Each email was designed to be customised by local event coordinators while maintaining a consistent, warm brand voice across all regions.</p>
+      <div class="impact-sub-body">
+        <div class="subject-line"><strong>Subject:</strong> You're registered. Here's what to expect at the NIE Roadshow in {City Name}</div>
+        <p>Dear {First Name},</p>
+        <p>Your registration is confirmed for the Business-to-Business Roadshow in {City Name}, presented by the New Inclusive Economy. The event will take place at {Insert Location} on {Insert Date} at {Insert Time}.</p>
+        <p>We're excited to have you join us. The Business-to-Business Roadshow will bring together inclusive employment champions with aspiring inclusive employers, for a presentation of project findings regarding inclusive employment in British Columbia.</p>
+        <p>We have a great lineup of speakers ready to share their experience and insights and look forward to many meaningful conversations to come.</p>
+        <p>This event will offer ASL translation and wheelchair access to the venue. Should you wish to arrange for an accessibility need, please reply to this email.</p>
+        <p>Thank you again for your RSVP. Connect with us on Facebook or Instagram where we'll be sharing early findings from our research.</p>
+        <p>Best regards,<br>Team New Inclusive Economy</p>
+      </div>
+    </div>
+
+    <!-- Social copy column: NBS + OWC -->
+    <div class="impact-sub">
+      <p class="impact-sub-label">Advocacy & Community Social Copy</p>
+      <h4 class="impact-sub-title">Campaigns for Change</h4>
+      <p class="impact-sub-context">Social content written for two community-focused organisations: Silicon Valley at Home's housing advocacy campaign in Mountain View, CA, and Oakland Women's Center's membership and community programming content.</p>
+
+      <div class="social-posts">
+        <p style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta);margin-bottom:0.2rem;">Silicon Valley at Home · #SayYesNBS</p>
+
+        <div class="social-post">
+          <p class="social-platform">Facebook</p>
+          <p>It's a brand new day, to share brand new ideas and tackle brand new obstacles. The future of North Bayshore could include 9,850 new homes, 20% affordable. Help us make that happen by signing the coalition letter today. #SayYesNBS #HousingForAll #ItsUpToUs</p>
+        </div>
+        <div class="social-post">
+          <p class="social-platform">Twitter</p>
+          <p>Homes are needed in @mtnviewcityhall — say YES to #HousingForAll in North Bayshore plans. #SayYesNBS</p>
+        </div>
+        <div class="social-post">
+          <p class="social-platform">Facebook</p>
+          <p>Mountain View City Council votes on North Bayshore development plans on December 12th. Here's what we're advocating for: #1 — 9,850 new homes. #2 — 20% affordable. #3 — Complete neighbourhoods. Help us get there. #SayYesNBS</p>
+        </div>
+
+        <p style="font-size:0.7rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--terracotta);margin-top:0.8rem;margin-bottom:0.2rem;">Oakland Women's Center</p>
+
+        <div class="social-post">
+          <p class="social-platform">Instagram</p>
+          <p>Do you long for connection with other like-minded women? Are you ready to step into your power and lead the life you were meant to live? Join our supportive community of 236+ women. Membership is free! Come and get the healing you need at Oakland Women's Center. #BayAreaWomen #WomenSupportingWomen #WomenWhoLead #OaklandCA #OaklandNonprofit</p>
+        </div>
+        <div class="social-post">
+          <p class="social-platform">Facebook</p>
+          <p>Words can't describe the work being done by the women of Oakland Women's Center. At the Center, homeless women can get a hot meal and a warm change of clothes. Millennial women find strength to overcome the imposter syndrome. Mothers, grandmothers and daughters relax and fellowship in a comforting space. Business owners and future homeowners get the support and resources they need to build the legacy of their dreams.</p>
+        </div>
+        <div class="social-post">
+          <p class="social-platform">Instagram</p>
+          <p>Oakland Women's Center is a safe gathering place for women experiencing spiritual unrest, homelessness, educational and skills deficits and stunted business growth. For women who seek to improve their circumstance and livelihood, the Center is a place of growth for the mind, body and soul. Membership is free. #WomenSupportingWomen #OaklandCA #OaklandNonprofit #Donate</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- BUSINESS WRITING -->
+<section class="business reveal" id="business">
+  <p class="section-eyebrow">Business Writing</p>
+  <h2 class="section-title">Published work across strategy and entrepreneurship</h2>
+  <p class="business-intro">Articles and guides written for business audiences — covering content strategy, entrepreneurship, crowdfunding and global tech trends.</p>
+  <div class="article-grid">
+
+    <a href="https://www.douglasmagazine.com/creating-content-five-steps-for-an-intentional-online-content-strategy/" target="_blank" class="article-card">
+      <p class="article-pub">Douglas Magazine</p>
+      <p class="article-title">Creating Content: Five Steps for an Intentional Online Content Strategy</p>
+      <p class="article-read">Read Article →</p>
+    </a>
+
+    <a href="https://www.digitalentrepreneur.com/explore/i-woke-up-a-b-corp-and-other-world-changing-views" target="_blank" class="article-card">
+      <p class="article-pub">Digital Entrepreneur</p>
+      <p class="article-title">I Woke Up a B Corp and Other World-Changing Views</p>
+      <p class="article-read">Read Article →</p>
+    </a>
+
+    <a href="https://www.digitalentrepreneur.com/explore/whats-the-big-idea-london-tech-week-2025" target="_blank" class="article-card">
+      <p class="article-pub">Digital Entrepreneur</p>
+      <p class="article-title">What's the Big Idea? London Tech Week 2025</p>
+      <p class="article-read">Read Article →</p>
+    </a>
+
+    <a href="https://www.ifundwomen.com/social-media-for-your-crowdfunding" target="_blank" class="article-card">
+      <p class="article-pub">iFundWomen</p>
+      <p class="article-title">Social Media for Your Crowdfunding Campaign</p>
+      <p class="article-read">Read Article →</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- MULTIMEDIA -->
+<section class="multimedia reveal" id="multimedia">
+  <p class="section-eyebrow">Multimedia</p>
+  <h2 class="section-title">Interviews, video and editorial programming</h2>
+  <p class="multimedia-intro">From longform interview direction to launching a video series with a student host, this work reflects a consistent commitment to storytelling that goes beyond the written word.</p>
+  <div class="media-grid">
+
+    <a href="https://www.digitalentrepreneur.com/explore/changing-the-way-we-learn-with-christopher-pommerening" target="_blank" class="media-card">
+      <p class="media-type">Interview · Digital Entrepreneur</p>
+      <p class="media-title">Changing the Way We Learn with Christopher Pommerening</p>
+      <p class="media-desc">A conversation with the Co-Founder of LearnLife on purpose-inspired learning and reimagining education. Conducted and published as Editor in Chief.</p>
+      <p class="media-link">Listen →</p>
+    </a>
+
+    <a href="https://youtu.be/KL1cqQyU0pI" target="_blank" class="media-card">
+      <p class="media-type">Video · Digital Entrepreneur</p>
+      <p class="media-title">Creative Routes: Unlock Creativity Through Unlearning</p>
+      <p class="media-desc">Directed and oversaw production edits for this video, the first in Digital Entrepreneur's video content series. The series host was a local high school student passionate about the arts — a deliberate editorial choice to centre youth voice.</p>
+      <p class="media-link">Watch Video →</p>
+    </a>
+
+    <a href="https://www.sama.com/blog/8-answers-to-your-questions-about-ai-and-machine-learning" target="_blank" class="media-card">
+      <p class="media-type">Explainer · Samasource (Sama)</p>
+      <p class="media-title">8 Answers to Your Questions About AI and Machine Learning</p>
+      <p class="media-desc">An accessible explainer on AI and machine learning written for a non-technical audience, produced as part of Samasource's content program to build brand authority in the AI data labelling space.</p>
+      <p class="media-link">Listen →</p>
+    </a>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta reveal" id="contact">
+  <p class="section-eyebrow">Let's Connect</p>
+  <div class="cta-divider"></div>
+  <h2 class="section-title">Ready to bring this to CEFA's families</h2>
+  <p class="cta-sub">Content that builds community starts with someone who understands what community means. With 20+ glowing LinkedIn reviews and a career built on earning trust through storytelling, I'd love to talk about how I can serve CEFA's mission.</p>
+  <a href="https://www.LinkedIn.com/in/sharonmilone" target="_blank" class="btn-primary">Connect on LinkedIn</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>Sharon Hadden Milone · Content Portfolio 2026</span>
+  <span>Victoria, BC · sharonhmilone@gmail.com</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08, rootMargin: '0px 0px -50px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
